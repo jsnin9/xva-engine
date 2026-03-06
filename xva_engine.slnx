@@ -1,0 +1,9 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="xva_engine/xva_engine.vcxproj" Id="c6c343f9-9683-42d4-b4c1-e2d4c15cce73" />
+  <Project Path="xva_engine_app/xva_engine_app.vcxproj" Id="41087281-f38a-4df1-92f4-04d2e6ae8079" />
+  <Project Path="xva_engine_tests/xva_engine_tests.vcxproj" Id="d6380437-8b8c-4c0a-afd4-923fbd88616f" />
+</Solution>

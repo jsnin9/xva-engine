@@ -1,0 +1,32 @@
+#include "pch.h"
+#include "models/BlackScholesModel.h"
+#include "products/EuropeanOption.h"
+#include "market/MarketSnapshot.h"
+
+TEST(BlackScholesModelTest, CallPriceIsPositive)
+{
+    MarketSnapshot market(100.0, 0.02, 0.20);
+    EuropeanOption option(100.0, 1.0, OptionType::Call);
+    BlackScholesModel model;
+
+    EXPECT_GT(model.price(option, market), 0.0);
+}
+
+TEST(BlackScholesModelTest, PutPriceIsPositive)
+{
+    MarketSnapshot market(100.0, 0.02, 0.20);
+    EuropeanOption option(100.0, 1.0, OptionType::Put);
+    BlackScholesModel model;
+
+    EXPECT_GT(model.price(option, market), 0.0);
+}
+
+TEST(BlackScholesModelTest, CallPriceIncreasesWithSpot)
+{
+    MarketSnapshot lowMarket(90.0, 0.02, 0.20);
+    MarketSnapshot highMarket(110.0, 0.02, 0.20);
+    EuropeanOption option(100.0, 1.0, OptionType::Call);
+    BlackScholesModel model;
+
+    EXPECT_GT(model.price(option, highMarket), model.price(option, lowMarket));
+}

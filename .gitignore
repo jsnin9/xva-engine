@@ -1,0 +1,16 @@
+# Visual Studio
+.vs/
+*.VC.db
+*.VC.opendb
+
+# build
+x64/
+Debug/
+Release/
+
+# cmake (si utilisé plus tard)
+build/
+
+# temporary
+*.user
+*.log
